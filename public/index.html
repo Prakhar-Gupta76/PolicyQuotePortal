@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Policy Quote Portal</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="workspace">
+        <div class="title-row">
+          <img class="brand-mark" src="shield.svg" alt="">
+          <div>
+            <p class="eyebrow">SureShield Insurance</p>
+            <h1>Policy Quote Portal</h1>
+          </div>
+        </div>
+
+        <div class="quote-grid">
+          <form id="quote-form" class="panel form-panel">
+            <div class="field-grid">
+              <label>
+                Applicant name
+                <input name="applicant_name" value="Aarav Mehta" autocomplete="name" required>
+              </label>
+
+              <label>
+                Age
+                <input name="age" type="number" min="18" max="90" value="42" required>
+              </label>
+
+              <label>
+                Annual income
+                <input name="annual_income" type="number" min="0" step="10000" value="1200000" required>
+              </label>
+
+              <label>
+                Coverage type
+                <select name="coverage_type">
+                  <option value="health">Health</option>
+                  <option value="life">Life</option>
+                  <option value="motor">Motor</option>
+                  <option value="travel">Travel</option>
+                </select>
+              </label>
+
+              <label>
+                Sum insured
+                <input name="sum_insured" type="number" min="100000" step="50000" value="750000" required>
+              </label>
+
+              <label>
+                Deductible
+                <input name="deductible" type="number" min="0" step="5000" value="15000" required>
+              </label>
+
+              <label class="wide">
+                Pre-existing conditions
+                <input name="pre_existing_conditions" value="hypertension">
+              </label>
+
+              <label class="toggle-row">
+                <input name="smoker" type="checkbox">
+                Smoker
+              </label>
+            </div>
+
+            <button id="submit-button" type="submit">Generate quote</button>
+          </form>
+
+          <section class="panel output-panel">
+            <div class="quote-summary">
+              <div>
+                <p class="muted">Status</p>
+                <strong id="quote-status">Ready</strong>
+              </div>
+              <div>
+                <p class="muted">Monthly premium</p>
+                <strong id="quote-premium">Pending</strong>
+              </div>
+              <div>
+                <p class="muted">Risk tier</p>
+                <strong id="quote-risk">Pending</strong>
+              </div>
+            </div>
+
+            <div class="pipeline">
+              <div class="pipeline-step active">
+                <span>Frontend</span>
+                <small>localhost:3000</small>
+              </div>
+              <div class="pipeline-step">
+                <span>PolicyIntakeAPI</span>
+                <small>localhost:4001</small>
+              </div>
+              <div class="pipeline-step">
+                <span>RiskAssessmentAPI</span>
+                <small>localhost:4002</small>
+              </div>
+              <div class="pipeline-step">
+                <span>PremiumPricingAPI</span>
+                <small>localhost:4003</small>
+              </div>
+            </div>
+
+            <pre id="response-view">{}</pre>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
